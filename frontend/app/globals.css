@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a;
+  --color-foreground: #e0e0e0;
+  --color-cyber-green: #00ff9d;
+  --color-cyber-cyan: #00d4ff;
+  --color-cyber-purple: #bc13fe;
+  --color-cyber-muted: #2a2a2a;
+  --color-cyber-border: #333333;
+  
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Outfit', sans-serif;
+  
+  --shadow-neon-green: 0 0 15px rgba(0, 255, 157, 0.4);
+  --shadow-neon-cyan: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #e0e0e0;
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+}
+
+/* All interactive elements get pointer cursor by default */
+button, a, [role="button"], label[for], select {
+  cursor: pointer;
+}
+
+code {
+  @apply font-mono;
+}
+
+/* Custom Utilities for the Cyber Theme */
+@layer components {
+  .glass {
+    @apply bg-black/70 backdrop-blur-xl border border-cyber-border;
+  }
+}
+
+/* Standard Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-muted rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-cyber-border;
+}

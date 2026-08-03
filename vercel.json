@@ -1,0 +1,15 @@
+{
+    "experimentalServices": {
+        "frontend": {
+            "entrypoint": "frontend",
+            "routePrefix": "/",
+            "framework": "nextjs",
+            "installCommand": "npm install --legacy-peer-deps"
+        },
+        "backend": {
+            "entrypoint": "backend",
+            "routePrefix": "/_/backend",
+            "installCommand": "pip install -r requirements.txt"
+        }
+    }
+}
